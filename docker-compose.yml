@@ -1,0 +1,24 @@
+services:
+  backend:
+    build: ./backend
+    container_name: ghost-hand-backend
+    environment:
+      GHOST_HAND_MODEL: ${GHOST_HAND_MODEL:-gemini-flash-latest}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      GHOST_HAND_DT: ${GHOST_HAND_DT:-1.0}
+      GHOST_HAND_TICK: ${GHOST_HAND_TICK:-0.25}
+      GHOST_HAND_AGENT_PERIOD: ${GHOST_HAND_AGENT_PERIOD:-4.0}
+    expose:
+      - "8000"
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: ghost-hand-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped

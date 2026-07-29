@@ -1,0 +1,11 @@
+fastapi>=0.133,<1
+uvicorn[standard]==0.34.0
+pydantic>=2.12,<3
+numpy==2.2.1
+scipy==1.15.0
+python-dotenv==1.0.1
+google-genai==2.14.0
+websockets>=15.0.1,<16
+httpx==0.28.1
+pytest==8.3.4
+pytest-asyncio==0.25.0

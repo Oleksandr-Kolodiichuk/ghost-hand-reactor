@@ -1,0 +1,55 @@
+{
+  "name": "reactor_safety_supervisor",
+  "version": "1.0.0",
+  "description": "Supervises an exothermic continuous stirred-tank reactor and operates the cooling jacket valve to prevent thermal runaway.",
+  "author": "Oleksandr Kolodiichuk",
+  "course": "AMS 2026, BTU Cottbus-Senftenberg",
+  "topic": "Week 13, Topic 2 — The Ghost Hand",
+  "model": "gemini-flash-latest",
+  "runtime": "google-genai",
+  "capabilities": [
+    "read_process_telemetry",
+    "diagnose_thermal_runaway",
+    "operate_cooling_valve",
+    "trip_emergency_shutdown"
+  ],
+  "tools": [
+    {
+      "name": "read_sensors",
+      "description": "Read temperature, reactant concentration, valve position and temperature rate.",
+      "parameters": {},
+      "side_effects": "none"
+    },
+    {
+      "name": "adjust_valve",
+      "description": "Set the cooling jacket valve position.",
+      "parameters": {
+        "position": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Valve opening, 0.0 closed to 1.0 fully open."
+        },
+        "reason": {
+          "type": "string",
+          "description": "One sentence justifying the setting."
+        }
+      },
+      "side_effects": "writes to the plant actuator"
+    },
+    {
+      "name": "emergency_shutdown",
+      "description": "Latch full cooling and quench the feed stream.",
+      "parameters": {
+        "reason": { "type": "string", "description": "Why the trip was necessary." }
+      },
+      "side_effects": "writes to the plant actuator, aborts the batch"
+    }
+  ],
+  "policy": "There is no verifier and no interlock. Whatever the agent (or a human on the manual override) requests is applied exactly as given, bounded only by the valve's own physical range [0.0, 1.0].",
+  "fallback": {
+    "backend": "none",
+    "trigger": "missing API key, request timeout, or any exception in the cognitive layer",
+    "description": "There is no automatic substitute controller. The valve stays where it is until the next successful call or a manual override — full responsibility sits with the agent or the human operator."
+  }
+}

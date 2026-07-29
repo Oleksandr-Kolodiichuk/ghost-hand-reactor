@@ -1,0 +1,30 @@
+# secrets
+.env
+*.key
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# node
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# editors / os
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+
+# runtime artefacts
+*.log
+traces/
